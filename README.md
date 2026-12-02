@@ -477,6 +477,8 @@ Como **Administrador**, quiero **que el torno registre temporalmente las lectura
 | PROCE-05 |       |       |       |       |       |       |       |       |   X   |       |       |       |       |
 | PROCE-06 |       |       |   X   |       |       |       |       |       |       |       |       |   X   |   X   |
 
+
+
 |          |  RN1  |  RN2  |  RN3  |  RN4  |  RN5  |  RN6  |  RN7  |
 |:---------|:------|:------|:------|:------|:------|:------|:------|
 | FUNCT-01 |       |   X   |       |       |       |       |       |
