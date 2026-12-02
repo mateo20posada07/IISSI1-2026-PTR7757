@@ -442,20 +442,80 @@ Como **Administrador**, quiero **que el torno registre temporalmente las lectura
 - Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
 - Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
 
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
+|          |  USU  |  TAR  |  CLI  |  ADM  |  TRA  |  MON  |  PER  |  MAQ  |  AVE  |  CLA  |  RES  |  ACC  |  REC  | 
+|:---------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|
+| TABLA-01 |   X   |       |       |       |       |       |       |       |       |       |       |       |       |
+| TABLA-02 |       |   X   |       |       |       |       |       |       |       |       |       |       |       |
+| TABLA-03 |   X   |   X   |   X   |       |       |       |       |       |       |       |       |       |       |
+| TABLA-04 |   X   |       |       |   X   |       |       |       |       |       |       |       |       |       |
+| TABLA-05 |   X   |       |       |       |   X   |       |       |       |       |       |       |       |       |
+| TABLA-06 |       |       |       |       |   X   |   X   |       |       |       |       |       |       |       |
+| TABLA-07 |       |       |       |       |   X   |       |   X   |       |       |       |       |       |       |
+| TABLA-08 |       |       |       |       |       |       |       |   X   |       |       |       |       |       |
+| TABLA-09 |       |       |       |       |       |       |   X   |   X   |   X   |       |       |       |       |
+| TABLA-10 |       |       |       |       |       |   X   |       |       |       |   X   |       |       |       |
+| TABLA-11 |       |       |   X   |       |       |       |       |       |       |   X   |   X   |       |       |
+| TABLA-12 |       |       |   X   |       |       |       |       |       |       |       |       |   X   |       |
+| TABLA-13 |       |   X   |   X   |       |       |       |       |       |       |       |       |       |   X   |
+| CONST-01 |       |   X   |       |       |       |       |       |       |       |       |       |       |       |
+| CONST-02 |       |       |       |       |   X   |       |       |       |       |       |       |       |       |
+| CONST-03 |       |       |       |       |       |       |       |       |   X   |       |       |       |       |
+| CONST-04 |       |       |       |       |       |       |       |       |       |   X   |       |       |       |
+| CONST-05 |       |       |       |       |       |       |       |       |       |   X   |       |       |       |
+| CONST-06 |       |       |       |       |       |       |       |       |       |       |       |       |   X   |
+| CONST-07 |       |       |       |       |       |       |       |       |       |       |       |       |   X   |
+| FUNCT-01 |       |       |       |       |       |       |       |       |       |   X   |   X   |       |       |
+| FUNCT-02 |       |       |   X   |       |       |       |       |       |       |       |       |   X   |       |
+| FUNCT-03 |       |       |   X   |       |       |       |       |       |       |       |       |       |   X   |
+| FUNCT-04 |       |       |   X   |       |       |       |       |       |       |       |   X   |       |       |
+| FUNCT-05 |       |       |       |       |       |       |       |   X   |   X   |       |       |       |       |
+| FUNCT-06 |       |       |       |       |       |   X   |       |       |       |   X   |       |       |       |
+| PROCE-01 |       |       |   X   |       |       |       |       |       |       |   X   |   X   |       |       |
+| PROCE-02 |       |       |       |       |       |       |       |       |       |       |   X   |       |       |
+| PROCE-03 |       |       |   X   |       |       |       |       |       |       |       |       |       |   X   |
+| PROCE-04 |       |       |       |       |       |       |   X   |   X   |   X   |       |       |       |       |
+| PROCE-05 |       |       |       |       |       |       |       |       |   X   |       |       |       |       |
+| PROCE-06 |       |       |   X   |       |       |       |       |       |       |       |       |   X   |   X   |
+
+|          |  RN1  |  RN2  |  RN3  |  RN4  |  RN5  |  RN6  |  RN7  |
+|:---------|:------|:------|:------|:------|:------|:------|:------|
+| FUNCT-01 |       |   X   |       |       |       |       |       |
+| FUNCT-02 |   X   |       |       |       |       |       |       |
+| FUNCT-03 |       |       |       |   X   |       |       |       |
+| FUNCT-04 |       |       |       |       |       |       |       |
+| FUNCT-05 |       |       |       |       |       |       |       |
+| FUNCT-06 |       |       |       |       |       |       |       |
+| PROCE-01 |       |   X   |       |       |       |       |       |
+| PROCE-02 |       |       |       |       |       |       |       |
+| PROCE-03 |       |       |       |   X   |       |       |       |
+| PROCE-04 |       |       |       |       |       |       |       |
+| PROCE-05 |       |       |       |       |       |       |       |
+| PROCE-06 |   X   |       |       |   X   |       |       |       |
+
+LEYENDA:
+* Tablas: TABLA-01 (usuarios), TABLA-02 (tarifas), TABLA-03 (clientes), TABLA-04 (administradores), TABLA-05 (trabajadores), TABLA-06 (monitores), TABLA-07 (personalMantenimiento), TABLA-08 (maquinas), TABLA-09 (averias), TABLA-10 (clasesColectivas), TABLA-11 (reservas), TABLA-12 (accesos), TABLA-13 (recibos).
+* Constraints (CONST):
+  * CONST-01: CHECK(precio >= 0).
+  * CONST-02: CHECK(salarioBase > 0).
+  * CONST-03: CHECK (fechaReparacion IS NULL OR fechaReparacion >= fechaReporte).
+  * CONST-04: CHECK(aforoMaximo > 0).
+  * CONST-05: CHECK(horaInicio < horaFin).
+  * CONST-06: CHECK(importe >= 0).
+  * CONST-07: CHECK(fechaPago IS NULL OR fechaPago >= fechaEmision).
+* Funciones (FUNCT):
+  * FUNCT-01: aforoRestante
+  * FUNCT-02: ultimoAccesoCliente
+  * FUNCT-03: totalDeudaCliente
+  * FUNCT-04: totalReservasCliente
+  * FUNCT-05: averiasSinResolverDeUnaMaquina
+  * FUNCT-06: clasesPorMonitor
+* Procedimientos (PROCE):
+  * PROCE-01: crearReserva
+  * PROCE-02: anularReserva
+  * PROCE-03: pagarRecibo
+  * PROCE-04: registrarAveria
+  * PROCE-05: resolverAveria
+  * PROCE-06: verificarAccesoCliente
 
 Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
