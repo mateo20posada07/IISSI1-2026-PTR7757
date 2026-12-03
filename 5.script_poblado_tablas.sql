@@ -4,7 +4,7 @@
 	('46115329F', 'Mateo', 'Posada Herrero', 659852615, 'maposhe@gmail.com', '2007-10-10', 'Calle Siracusa 2, 3ºA'),
 	('40283437H', 'Maria del Pilar', 'Posada Herrero', 655269535, 'marposhe@gmail.com', '2005-07-05', 'Calle Siracusa 2, 3ºA'),
 	('27641750M', 'Adrián', 'Páez Sousa', 623511203, 'adripasou@yahoo.es', '2012-12-15', 'Calle Jericó 2, 4ºD'),
-	('31743024B', 'Lucía', 'Méndez Navarro', 611482930, 'luciamendez@gmail.com', '1998-03-14', 'Avenida de la Constitución 18, 2ºB'),
+	('31743024B', 'Valeria', 'Méndez Navarro', 611482930, 'valgongar@gmail.com', '1998-03-14', 'Avenida de la Constitución 18, 2ºB'),
 	('13565239T', 'Carlos', 'Gómez Salgado', 688741029, 'carlosgomez@outlook.es', '1992-09-22', 'Calle Feria 45, 1º Izq'),
 	('26447345J', 'Elena', 'Ríos Caballero', 744509182, 'elenarios@gmail.com', '2000-06-08', 'Calle San Jacinto 12, 3ºC');
 
