@@ -342,12 +342,12 @@ Solo los trabajadores de tipo "Monitor" pueden ser asignados como responsables d
 
 ##### R.N.06. No solapamiento de clases en una misma sala
 
-Una sala no puede tener programadas dos clases cuyo día y hora se solapen. Además, la clase debe impartirse en una sala adecuada a su disciplina (por ejemplo, Spinning en la sala de Spinning).
+Una sala no puede tener programadas dos clases cuyo día y hora se solapen.
 
 **Pruebas de aceptación**
 - Positiva: Dada la sala de Spinning con una clase el martes de 18:00 a 19:00, cuando se programa una clase de Spinning el mismo día de 19:00 a 20:00, entonces la clase se guarda correctamente.
 
-- Negativa: Se rechaza la programación en estos dos casos: una clase de Spinning el martes de 18:30 a 19:30 en la misma sala (solapamiento) o una clase de Pilates en la sala de Spinning (sala no adecuada a su disciplina).
+- Negativa: Se rechaza la programación de una clase de Spinning el martes de 18:30 a 19:30 en la misma sala (solapamiento).
 
 ##### R.N.07. Numero de IBAN en clientes
 
