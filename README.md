@@ -349,6 +349,15 @@ Una sala no puede tener programadas dos clases cuyo día y hora se solapen. Adem
 
 - Negativa: Se rechaza la programación en estos dos casos: una clase de Spinning el martes de 18:30 a 19:30 en la misma sala (solapamiento) o una clase de Pilates en la sala de Spinning (sala no adecuada a su disciplina).
 
+##### R.N.07. Numero de IBAN en clientes
+
+Un cliente requerirá de un número de IBAN siempre y cuando su `metodoPago` sea 'Domiciliación'
+
+**Pruebas de aceptación**
+- Positiva: Dado un cliente el cual tiene asociado un IBAN, desea pagar por 'Domiciliación' y finalmente le llega el cobro al banco correctamente.
+
+- Negativa: Un cliente quiere pagar por 'Domiciliación' pero resulta no tener asociado un IBAN por lo que no le llega el cobro al banco y resulta que no puede entrar a entrenar hasta que no añada un IBAN o realice el pago mediante otro `metodoPago`.
+
 ### 4.2. Mapa de historias de usuario (opcional)
 
 ### 4.3. Requisitos no funcionales
