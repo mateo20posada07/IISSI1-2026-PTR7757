@@ -6,6 +6,7 @@ DROP TRIGGER IF EXISTS RN05_responsable_monitor;
 DROP TRIGGER IF EXISTS RN05_monitor_no_mantenimiento;
 DROP TRIGGER IF EXISTS RN05_mantenimiento_no_monitor;
 DROP TRIGGER IF EXISTS RN06_sala_clase;
+DROP TRIGGER IF EXISTS RN07_iban_domiciliacion;
 
 DELIMITER //
 
@@ -46,7 +47,7 @@ BEGIN
         WHERE claseColectivaId = NEW.claseColectivaId
           AND estadoReserva = 'CONFIRMADA';
 
-        IF v_confirmadas >= v_aforo THEN
+        IF v_confirmadas > v_aforo THEN
             SIGNAL SQLSTATE '45000'
                 SET MESSAGE_TEXT = 'RN02: la clase ha completado su aforo, no quedan plazas';
         END IF;
@@ -89,7 +90,7 @@ BEGIN
         FROM recibos
         WHERE clienteId = NEW.clienteId AND estadoPago = 'DEVUELTO';
 
-        IF v_estado <> 'ALTA' THEN
+        IF v_estado != 'ALTA' THEN
             SIGNAL SQLSTATE '45000'
                 SET MESSAGE_TEXT = 'RN04: el cliente no esta en estado ALTA, acceso no permitido';
         END IF;
@@ -169,5 +170,22 @@ BEGIN
     END IF;
 END//
 
+
+CREATE TRIGGER RN07_iban_domiciliacion
+BEFORE INSERT ON recibos
+FOR EACH ROW
+BEGIN
+    DECLARE v_iban VARCHAR(255);
+
+    IF NEW.metodoPago = 'DOMICILIACIÓN' THEN
+        SELECT iban INTO v_iban
+        FROM clientes WHERE id = NEW.clienteId;
+
+        IF v_iban IS NULL THEN
+            SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'RN07: el cliente necesita un IBAN para pagar por domiciliacion';
+        END IF;
+    END IF;
+END//
 
 DELIMITER ;
