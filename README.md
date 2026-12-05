@@ -413,7 +413,7 @@ Como **Administrador**, quiero **que el torno registre temporalmente las lectura
 
 - ## Matriz de Requisitos Funcionales
 
-| Req.  | Ent. Usuario | Ent. Cliente | Ent. Acceso | Ent. Tarifa | Ent. Recibo | Ent. Reserva | Ent. Clase | Ent. Trabajador | Ent. Admin | Ent. Monitor | Ent. Mantenimiento | Ent. Avería | Ent. Máquina |
+| Req.  | Ent. Usuario | Ent. Cliente | Ent. Acceso | Ent. Tarifa | Ent. Recibo | Ent. Reserva | Ent. Clase | Ent. Trabajador (*) | Ent. Admin | Ent. Monitor | Ent. Mantenimiento | Ent. Avería | Ent. Máquina |
 |:------|:-------------|:-------------|:------------|:------------|:------------|:-------------|:-----------|:----------------|:-----------|:-------------|:-------------------|:------------|:-------------|
 | RF-01 | X            | X            |             |             |             |              |            |                 |            |              |                    |             |              |
 | RF-02 |              | X            | X           |             |             |              |            |                 |            |              |                    |             |              |
@@ -426,9 +426,10 @@ Como **Administrador**, quiero **que el torno registre temporalmente las lectura
 | RF-09 |              |              |             |             |             |              |            |                 |            |              |                    | X           | X            |
 | RF-10 |              |              |             |             |             |              |            |                 |            |              |                    | X           | X            |
 
+(*) Se trata de una clase padre
 - ## Matriz de Reglas de Negocio
 
-| Req.  | Ent. Usuario | Ent. Cliente | Ent. Acceso | Ent. Tarifa | Ent. Recibo | Ent. Reserva | Ent. Clase | Ent. Trabajador | Ent. Admin | Ent. Monitor | Ent. Mantenimiento | Ent. Avería | Ent. Máquina |
+| Req.  | Ent. Usuario (*) | Ent. Cliente | Ent. Acceso | Ent. Tarifa | Ent. Recibo | Ent. Reserva | Ent. Clase | Ent. Trabajador | Ent. Admin | Ent. Monitor | Ent. Mantenimiento | Ent. Avería | Ent. Máquina |
 |:------|:-------------|:-------------|:------------|:------------|:------------|:-------------|:-----------|:----------------|:-----------|:-------------|:-------------------|:------------|:-------------|
 | RN-01 |              | X            | X           |             |             |              |            |                 |            |              |                    |             |              |
 | RN-02 |              |              |             |             |             | X            | X          |                 |            |              |                    |             |              |
@@ -436,14 +437,103 @@ Como **Administrador**, quiero **que el torno registre temporalmente las lectura
 | RN-04 |              | X            | X           |             | X           |              |            |                 |            |              |                    |             |              |
 | RN-05 |              |              |             |             |             |              | X          | X               |            | X            | X                  | X           |              |
 | RN-06 |              |              |             |             |             |              | X          |                 |            |              |                    |             |              |
+   
+(*) Se trata de una clase padre
 
 ## 7. Modelo relacional en 3FN
 
-- Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+A partir de la transformación del Modelo Conceptual, se obtienen las siguientes relaciones normalizadas en Tercera Forma Normal (3FN):
+
+* **Usuarios**(id, dni, nombre, apellidos, telefono, email, fechaNacimiento, direccion)
+  * PK(id)
+  * AK(dni)
+  * AK(telefono)
+  * AK(email)
+
+* **Tarifas**(id, nombreTarifa, precio, periodicidad, incluyeClasesColectivas)
+  * PK(id)
+  * AK(nombreTarifa)
+
+* **Clientes**(id, usuarioId, tarifaId, estado, codigoLlavero, iban)
+  * PK(id)
+  * AK(usuarioId)
+  * AK(codigoLlavero)
+  * FK(usuarioId)/usuarios
+  * FK(tarifaId)/tarifas
+
+* **Administradores**(id, usuarioId)
+  * PK(id)
+  * AK(usuarioId)
+  * FK(usuarioId)/usuarios
+
+* **Trabajadores**(id, usuarioId, nuss, salarioBase, turnoTrabajo, iban)
+  * PK(id)
+  * AK(usuarioId)
+  * AK(nuss)
+  * FK(usuarioId)/usuarios
+
+* **Monitores**(id, trabajadorId, especialidadDeportiva)
+  * PK(id)
+  * AK(trabajadorId)
+  * FK(trabajadorId)/trabajadores
+
+* **PersonalMantenimiento**(id, trabajadorId, zonaAsignada)
+  * PK(id)
+  * AK(trabajadorId)
+  * FK(trabajadorId)/trabajadores
+
+* **Maquinas**(id, codigoMaquina, nombre, marca, ubicacion)
+  * PK(id)
+  * AK(codigoMaquina)
+
+* **Averias**(id, personalMantenimientoId, maquinaId, estado, fechaReporte, descripcionFallo, estaResuelta, fechaReparacion)
+  * PK(id)
+  * FK(personalMantenimientoId)/personalMantenimiento
+  * FK(maquinaId)/maquinas
+
+* **ClasesColectivas**(id, monitorId, disciplina, fecha, horaInicio, horaFin, salaAsignada, aforoMaximo)
+  * PK(id)
+  * FK(monitorId)/monitores
+
+* **Reservas**(id, clienteId, claseColectivaId, fechaReservada, estadoReserva)
+  * PK(id)
+  * FK(clienteId)/clientes
+  * FK(claseColectivaId)/clasesColectivas
+
+* **Accesos**(id, clienteId, fecha, horaExacta, tornoEntrada, resultadoAcceso)
+  * PK(id)
+  * FK(clienteId)/clientes
+
+* **Recibos**(id, clienteId, tarifaId, numeroRecibo, fechaEmision, fechaPago, importe, metodoPago, estadoPago)
+  * PK(id)
+  * AK(numeroRecibo)
+  * FK(clienteId)/clientes
+  * FK(tarifaId)/tarifas
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-- si se identificaron jerarquías en el MC.
+
+En el modelo conceptual hay dos jerarquías, las dos completas y disjuntas:
+
+* **Usuario**, que se especializa en Cliente, Administrador y Trabajador.
+* **Trabajador**, que se especializa en Monitor y PersonalMantenimiento.
+
+Para pasarlas a relaciones valoramos tres estrategias:
+
+1. Fusionando la clase padre y todas las hijas en una sola tabla con todos los atributos de las subclases en usuarios y un atributo para el tipo. Es la más sencilla, pero habría muchos valores nulos: un cliente tendría vacíos nuss, salarioBase, turnoTrabajo, especialidadDeportiva y zonaAsignada, y un trabajador tendría vacíos estado, codigoLlavero y tarifaId. Además no podríamos marcar como NOT NULL los atributos obligatorios de cada tipo de usuario.
+
+2. Solo se crean tablas para las clases hijas repitiendo en cada una los atributos de la clase padre. Los atributos de Usuario se repetirían en varias relaciones y no podríamos garantizar con una clave alternativa que el dni, el email o el telefono no se repitan entre un cliente y un trabajador.
+
+3. Una relación por cada clase, incluidas las superclases.
+
+Hemos elegido la tercera por estas razones:
+
+* No hay **valores nulos innecesarios** ya que cada relación solo tiene los atributos de su clase.
+
+* Dni, email y telefono están en usuarios, así que son **únicos** para todos los tipos de usuario.
+
+* Las asociaciones del modelo conceptual están con las subclases, y con esta estrategia **la clave foránea apunta directamente a la relación correcta**. Por ejemplo, clasesColectivas.monitorId referencia a monitores, y así se cumple que solo los trabajadores de tipo Monitor pueden ser responsables de una clase con la propia clave foránea. Lo mismo pasa con averias.personalMantenimientoId, que solo puede referenciar a personal de mantenimiento.
+
 
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
