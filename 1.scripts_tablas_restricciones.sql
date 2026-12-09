@@ -131,6 +131,7 @@ CREATE TABLE reservas (
 	claseColectivaId INT NOT NULL,
 	fechaReservada DATE NOT NULL,
 	estadoReserva ENUM('CONFIRMADA', 'CANCELADA') NOT NULL DEFAULT 'CONFIRMADA',
+	UNIQUE (clienteId, claseColectivaId),
 	FOREIGN KEY (clienteId) REFERENCES clientes(id)
 		ON DELETE RESTRICT
 		ON UPDATE CASCADE,
