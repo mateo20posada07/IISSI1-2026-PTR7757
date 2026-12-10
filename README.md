@@ -385,7 +385,6 @@ Como **Administrador**, quiero **que la sesión activa se cierre de forma autom�
 ##### R.N.F. 08. Tolerancia a fallos en la validación de acceso (Resiliencia)
 Como **Administrador**, quiero **que el torno registre temporalmente las lecturas NFC en modo local en caso de desconexión con el servidor** para **permitir el paso fluido de socios y sincronizar los accesos automáticamente una vez restablecida la red**.
 
--- fin entregable 1 --
 
 ## 5. Modelo conceptual
 
@@ -575,7 +574,15 @@ Hemos elegido la tercera por estas razones:
 | PROCE-04 |       |       |       |       |       |       |   X   |   X   |   X   |       |       |       |       |
 | PROCE-05 |       |       |       |       |       |       |       |       |   X   |       |       |       |       |
 | PROCE-06 |       |       |   X   |       |       |       |       |       |       |       |       |   X   |   X   |
-
+| TRIGG-01 |       |       |   X   |       |       |       |       |       |       |       |       |   X   |       |
+| TRIGG-02 |       |       |       |       |       |       |       |       |       |   X   |   X   |       |       |
+| TRIGG-03 |       |       |       |       |       |   X   |       |       |       |   X   |       |       |       |
+| TRIGG-04 |       |       |   X   |       |       |       |       |       |       |       |       |   X   |   X   |
+| TRIGG-05 |       |       |       |       |       |   X   |       |       |       |   X   |       |       |       |
+| TRIGG-06 |       |       |       |       |   X   |   X   |   X   |       |       |       |       |       |       |
+| TRIGG-07 |       |       |       |       |   X   |   X   |   X   |       |       |       |       |       |       |
+| TRIGG-08 |       |       |       |       |       |       |       |       |       |   X   |       |       |       |
+| TRIGG-09 |       |       |   X   |       |       |       |       |       |       |       |       |       |   X   |
 
 
 |          |  RN1  |  RN2  |  RN3  |  RN4  |  RN5  |  RN6  |  RN7  |
@@ -592,6 +599,16 @@ Hemos elegido la tercera por estas razones:
 | PROCE-04 |       |       |       |       |       |       |       |
 | PROCE-05 |       |       |       |       |       |       |       |
 | PROCE-06 |   X   |       |       |   X   |       |       |       |
+| TRIGG-01 |   X   |       |       |       |       |       |       |
+| TRIGG-02 |       |   X   |       |       |       |       |       |
+| TRIGG-03 |       |       |   X   |       |       |       |       |
+| TRIGG-04 |       |       |       |   X   |       |       |       |
+| TRIGG-05 |       |       |       |       |   X   |       |       |
+| TRIGG-06 |       |       |       |       |   X   |       |       |
+| TRIGG-07 |       |       |       |       |   X   |       |       |
+| TRIGG-08 |       |       |       |       |       |   X   |       |
+| TRIGG-09 |       |       |       |       |       |       |   X   |
+
 
 LEYENDA:
 * Tablas: TABLA-01 (usuarios), TABLA-02 (tarifas), TABLA-03 (clientes), TABLA-04 (administradores), TABLA-05 (trabajadores), TABLA-06 (monitores), TABLA-07 (personalMantenimiento), TABLA-08 (maquinas), TABLA-09 (averias), TABLA-10 (clasesColectivas), TABLA-11 (reservas), TABLA-12 (accesos), TABLA-13 (recibos).
@@ -617,9 +634,19 @@ LEYENDA:
   * PROCE-04: registrarAveria
   * PROCE-05: resolverAveria
   * PROCE-06: verificarAccesoCliente
+* TRIGGERS (TRIGG):
+  * TRIGG-01: RN01_tiempo_minimo_accesos
+  * TRIGG-02: RN02_aforo_reserva
+  * TRIGG-03: RN03_monitor_solapado
+  * TRIGG-04: RN04_estado_cliente_acceso
+  * TRIGG-05: RN05_responsable_monitor
+  * TRIGG-06: RN05_monitor_no_mantenimiento
+  * TRIGG-07: RN05_mantenimiento_no_monitor
+  * TRIGG-08: RN06_sala_clase
+  * TRIGG-09: RN07_iban_domiciliacion
+
 
 Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
--- fin entregable 3 --
 
 ## Referencias
 
