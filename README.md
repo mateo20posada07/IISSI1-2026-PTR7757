@@ -537,9 +537,6 @@ Hemos elegido la tercera por estas razones:
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
 
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
-
 |          |  USU  |  TAR  |  CLI  |  ADM  |  TRA  |  MON  |  PER  |  MAQ  |  AVE  |  CLA  |  RES  |  ACC  |  REC  | 
 |:---------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|
 | TABLA-01 |   X   |       |       |       |       |       |       |       |       |       |       |       |       |
