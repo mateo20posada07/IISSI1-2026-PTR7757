@@ -47,7 +47,7 @@ BEGIN
         WHERE claseColectivaId = NEW.claseColectivaId
           AND estadoReserva = 'CONFIRMADA';
 
-        IF v_confirmadas > v_aforo THEN
+        IF v_confirmadas >= v_aforo THEN
             SIGNAL SQLSTATE '45000'
                 SET MESSAGE_TEXT = 'RN02: la clase ha completado su aforo, no quedan plazas';
         END IF;
